@@ -165,7 +165,12 @@ def solve_case(items, W):
 
 
 def main():
-    paths = sorted(glob.glob("/input/*.in"))
+    # The harness mounts the input/output directories and names them in
+    # the environment (MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR); in the
+    # grading container those are /input and /output.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    paths = sorted(glob.glob(os.path.join(in_dir, "*.in")))
     path = paths[0]
     name = os.path.basename(path)[:-3]
     with open(path, "rb") as f:
@@ -183,8 +188,8 @@ def main():
             items.append((nums[p], nums[p + 1]))
             p += 2
         out.append(str(solve_case(items, W)))
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/" + name + ".out", "w") as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, name + ".out"), "w") as f:
         f.write("\n".join(out) + "\n")
 
 
